@@ -1,0 +1,29 @@
+{
+  "name": "flow360-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "db:view": "bun run src/db/view-data.ts",
+    "db:migrate": "bun run src/db/datasource.ts",
+    "db:seed": "bun run src/db/seed.ts",
+    "typeorm": "typeorm-ts-node-esm -d src/db/datasource.ts",
+    "migration:generate": "bun run src/db/generate-migration.ts",
+    "migration:run": "bun run typeorm migration:run",
+    "migration:revert": "bun run typeorm migration:revert",
+    "migration:create": "typeorm migration:create"
+  },
+  "dependencies": {
+    "@dbos-inc/dbos-sdk": "^4.4.9",
+    "pg": "^8.16.3",
+    "postgres": "^3.4.7",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^0.3.28"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.8",
+    "bun-types": "^1.3.4",
+    "typescript": "^5.9.3"
+  }
+}
